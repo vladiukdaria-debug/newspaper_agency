@@ -1,0 +1,31 @@
+<mxfile host="app.diagrams.net" modified="2026-07-15T12:00:00.000Z" agent="Codex" version="24.7.17">
+  <diagram id="newspaper-agency-db" name="Database Structure">
+    <mxGraphModel dx="1200" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="topic" value="&lt;b&gt;Topic&lt;/b&gt;&lt;hr&gt;id: BigAutoField (PK)&lt;br&gt;name: CharField (unique)" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacing=10;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="50" y="180" width="250" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="newspaper" value="&lt;b&gt;Newspaper&lt;/b&gt;&lt;hr&gt;id: BigAutoField (PK)&lt;br&gt;title: CharField&lt;br&gt;content: TextField&lt;br&gt;published_date: DateField&lt;br&gt;topic_id: ForeignKey" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacing=10;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="430" y="120" width="280" height="210" as="geometry"/>
+        </mxCell>
+        <mxCell id="redactor" value="&lt;b&gt;Redactor (AbstractUser)&lt;/b&gt;&lt;hr&gt;id: BigAutoField (PK)&lt;br&gt;username: CharField&lt;br&gt;email: EmailField&lt;br&gt;first_name: CharField&lt;br&gt;last_name: CharField&lt;br&gt;password: CharField&lt;br&gt;years_of_experience: PositiveIntegerField" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacing=10;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="830" y="90" width="300" height="260" as="geometry"/>
+        </mxCell>
+        <mxCell id="publishers" value="&lt;b&gt;Newspaper publishers&lt;/b&gt;&lt;hr&gt;id: BigAutoField (PK)&lt;br&gt;newspaper_id: ForeignKey&lt;br&gt;redactor_id: ForeignKey" style="rounded=1;whiteSpace=wrap;html=1;align=left;spacing=10;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="560" y="450" width="290" height="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="topic-newspaper" value="1                                      N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;startArrow=none;strokeWidth=2;" edge="1" parent="1" source="topic" target="newspaper">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="newspaper-publishers" value="1                         N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;startArrow=none;strokeWidth=2;" edge="1" parent="1" source="newspaper" target="publishers">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="redactor-publishers" value="1                         N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;startArrow=none;strokeWidth=2;" edge="1" parent="1" source="redactor" target="publishers">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

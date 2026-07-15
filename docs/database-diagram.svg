@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img" aria-labelledby="title desc">
+  <title id="title">Newspaper Agency database structure</title>
+  <desc id="desc">Topic has a one-to-many relationship with Newspaper. Newspaper and Redactor have a many-to-many relationship through the Newspaper publishers table.</desc>
+  <defs>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-opacity="0.14"/>
+    </filter>
+    <style>
+      .title { font: 700 26px Arial, sans-serif; fill: #1f2937; }
+      .entity-title { font: 700 18px Arial, sans-serif; fill: #111827; }
+      .field { font: 14px Arial, sans-serif; fill: #374151; }
+      .relation { font: 700 14px Arial, sans-serif; fill: #374151; }
+      .line { fill: none; stroke: #64748b; stroke-width: 2; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="680" fill="#f8fafc"/>
+  <text x="60" y="55" class="title">Newspaper Agency — Database Structure</text>
+
+  <g filter="url(#shadow)">
+    <rect x="60" y="190" width="260" height="150" rx="14" fill="#dbeafe" stroke="#60a5fa" stroke-width="2"/>
+    <text x="82" y="222" class="entity-title">Topic</text>
+    <line x1="60" y1="238" x2="320" y2="238" stroke="#60a5fa"/>
+    <text x="82" y="270" class="field">id: BigAutoField (PK)</text>
+    <text x="82" y="300" class="field">name: CharField (unique)</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="440" y="130" width="300" height="250" rx="14" fill="#dcfce7" stroke="#4ade80" stroke-width="2"/>
+    <text x="462" y="162" class="entity-title">Newspaper</text>
+    <line x1="440" y1="178" x2="740" y2="178" stroke="#4ade80"/>
+    <text x="462" y="210" class="field">id: BigAutoField (PK)</text>
+    <text x="462" y="240" class="field">title: CharField</text>
+    <text x="462" y="270" class="field">content: TextField</text>
+    <text x="462" y="300" class="field">published_date: DateField</text>
+    <text x="462" y="330" class="field">topic_id: ForeignKey</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="860" y="90" width="290" height="310" rx="14" fill="#ffedd5" stroke="#fb923c" stroke-width="2"/>
+    <text x="882" y="122" class="entity-title">Redactor (AbstractUser)</text>
+    <line x1="860" y1="138" x2="1150" y2="138" stroke="#fb923c"/>
+    <text x="882" y="170" class="field">id: BigAutoField (PK)</text>
+    <text x="882" y="200" class="field">username: CharField</text>
+    <text x="882" y="230" class="field">email: EmailField</text>
+    <text x="882" y="260" class="field">first_name: CharField</text>
+    <text x="882" y="290" class="field">last_name: CharField</text>
+    <text x="882" y="320" class="field">password: CharField</text>
+    <text x="882" y="350" class="field">years_of_experience: PositiveIntegerField</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="505" y="480" width="330" height="160" rx="14" fill="#f3e8ff" stroke="#c084fc" stroke-width="2"/>
+    <text x="527" y="512" class="entity-title">Newspaper publishers</text>
+    <line x1="505" y1="528" x2="835" y2="528" stroke="#c084fc"/>
+    <text x="527" y="558" class="field">id: BigAutoField (PK)</text>
+    <text x="527" y="588" class="field">newspaper_id: ForeignKey</text>
+    <text x="527" y="618" class="field">redactor_id: ForeignKey</text>
+  </g>
+
+  <path class="line" d="M320 265 H440"/>
+  <text x="337" y="251" class="relation">1</text>
+  <text x="417" y="251" class="relation">N</text>
+
+  <path class="line" d="M590 380 V430 H625 V480"/>
+  <text x="574" y="405" class="relation">1</text>
+  <text x="605" y="468" class="relation">N</text>
+
+  <path class="line" d="M1005 400 V440 H770 V480"/>
+  <text x="1016" y="424" class="relation">1</text>
+  <text x="784" y="468" class="relation">N</text>
+</svg>
