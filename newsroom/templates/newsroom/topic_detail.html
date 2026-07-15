@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}{{ topic.name }} | Newspaper Agency{% endblock %}
+
+{% block content %}
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <h1 class="mb-0">{{ topic.name }}</h1>
+
+    {% if user.is_authenticated %}
+      <div class="btn-group">
+        <a class="btn btn-outline-primary" href="{% url 'newsroom:topic-update' topic.pk %}">
+          Edit
+        </a>
+        <a class="btn btn-outline-danger" href="{% url 'newsroom:topic-delete' topic.pk %}">
+          Delete
+        </a>
+      </div>
+    {% endif %}
+  </div>
+
+  <h2 class="h4 mb-3">Newspapers</h2>
+
+  <div class="list-group shadow-sm mb-4">
+    {% for newspaper in topic.newspapers.all %}
+      <a class="list-group-item list-group-item-action" href="{% url 'newsroom:newspaper-detail' newspaper.pk %}">
+        <div class="d-flex justify-content-between gap-3">
+          <strong>{{ newspaper.title }}</strong>
+          <span class="text-secondary">{{ newspaper.published_date }}</span>
+        </div>
+      </a>
+    {% empty %}
+      <div class="list-group-item text-secondary">No newspapers use this topic.</div>
+    {% endfor %}
+  </div>
+
+  <a href="{% url 'newsroom:topic-list' %}">&larr; Back to topics</a>
+{% endblock %}

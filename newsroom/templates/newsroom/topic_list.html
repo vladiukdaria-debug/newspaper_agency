@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Topics | Newspaper Agency{% endblock %}
+
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="mb-0">Topics</h1>
+
+    {% if user.is_authenticated %}
+      <a class="btn btn-primary" href="{% url 'newsroom:topic-create' %}">
+        Add topic
+      </a>
+    {% endif %}
+  </div>
+
+  <div class="row g-4">
+    {% for topic in topic_list %}
+      <div class="col-md-6 col-lg-4">
+        <div class="card page-card h-100">
+          <div class="card-body">
+            <h2 class="h4">
+              <a class="text-decoration-none" href="{% url 'newsroom:topic-detail' topic.pk %}">
+                {{ topic.name }}
+              </a>
+            </h2>
+            <p class="text-secondary mb-0">
+              Newspapers: {{ topic.newspapers.count }}
+            </p>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <div class="col-12">
+        <div class="alert alert-info">No topics yet.</div>
+      </div>
+    {% endfor %}
+  </div>
+
+  {% if is_paginated %}
+    <nav class="mt-4" aria-label="Topic pages">
+      <ul class="pagination justify-content-center">
+        {% if page_obj.has_previous %}
+          <li class="page-item">
+            <a class="page-link" href="?page={{ page_obj.previous_page_number }}">Previous</a>
+          </li>
+        {% endif %}
+        <li class="page-item disabled">
+          <span class="page-link">{{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+        </li>
+        {% if page_obj.has_next %}
+          <li class="page-item">
+            <a class="page-link" href="?page={{ page_obj.next_page_number }}">Next</a>
+          </li>
+        {% endif %}
+      </ul>
+    </nav>
+  {% endif %}
+{% endblock %}

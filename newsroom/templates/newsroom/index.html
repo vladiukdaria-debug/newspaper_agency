@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}Home | Newspaper Agency{% endblock %}
+
+{% block content %}
+  <div class="p-5 mb-4 bg-white rounded-3 page-card">
+    <div class="container-fluid py-3">
+      <h1 class="display-5 fw-bold">Newspaper Agency</h1>
+      <p class="col-lg-8 fs-5 text-secondary">
+        Manage newspapers, topics, and the redactors responsible for publishing them.
+      </p>
+      <a class="btn btn-primary btn-lg" href="{% url 'newsroom:newspaper-list' %}">
+        Browse newspapers
+      </a>
+    </div>
+  </div>
+
+  <div class="row g-4 mb-5">
+    <div class="col-md-4">
+      <div class="card page-card h-100">
+        <div class="card-body">
+          <h2 class="h5 text-secondary">Newspapers</h2>
+          <p class="display-5 fw-semibold mb-3">{{ num_newspapers }}</p>
+          <a href="{% url 'newsroom:newspaper-list' %}">Open list</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card page-card h-100">
+        <div class="card-body">
+          <h2 class="h5 text-secondary">Topics</h2>
+          <p class="display-5 fw-semibold mb-3">{{ num_topics }}</p>
+          <a href="{% url 'newsroom:topic-list' %}">Open list</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card page-card h-100">
+        <div class="card-body">
+          <h2 class="h5 text-secondary">Redactors</h2>
+          <p class="display-5 fw-semibold mb-3">{{ num_redactors }}</p>
+          <a href="{% url 'newsroom:redactor-list' %}">Open list</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="h3 mb-0">Latest newspapers</h2>
+
+    {% if user.is_authenticated %}
+      <a class="btn btn-primary" href="{% url 'newsroom:newspaper-create' %}">
+        Add newspaper
+      </a>
+    {% endif %}
+  </div>
+
+  <div class="list-group shadow-sm">
+    {% for newspaper in latest_newspapers %}
+      <a
+          class="list-group-item list-group-item-action py-3"
+          href="{% url 'newsroom:newspaper-detail' newspaper.pk %}"
+      >
+        <div class="d-flex justify-content-between gap-3">
+          <strong>{{ newspaper.title }}</strong>
+          <small class="text-secondary">{{ newspaper.published_date }}</small>
+        </div>
+        <small class="text-secondary">{{ newspaper.topic }}</small>
+      </a>
+    {% empty %}
+      <div class="list-group-item py-4 text-center text-secondary">
+        No newspapers yet.
+      </div>
+    {% endfor %}
+  </div>
+{% endblock %}

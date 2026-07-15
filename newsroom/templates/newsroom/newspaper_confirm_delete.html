@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Delete newspaper | Newspaper Agency{% endblock %}
+
+{% block content %}
+  <div class="row justify-content-center py-4">
+    <div class="col-lg-7">
+      <div class="card border-danger shadow-sm">
+        <div class="card-body p-4">
+          <h1 class="h3 text-danger">Delete newspaper</h1>
+          <p>Are you sure you want to delete <strong>{{ newspaper.title }}</strong>?</p>
+          <p class="text-secondary">This action cannot be undone.</p>
+
+          <form method="post">
+            {% csrf_token %}
+            <button class="btn btn-danger" type="submit">Delete</button>
+            <a class="btn btn-outline-secondary" href="{% url 'newsroom:newspaper-detail' newspaper.pk %}">
+              Cancel
+            </a>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

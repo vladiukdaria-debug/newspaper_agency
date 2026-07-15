@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}{{ redactor.username }} | Newspaper Agency{% endblock %}
+
+{% block content %}
+  <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+    <div>
+      <h1 class="mb-1">{{ redactor.username }}</h1>
+      <p class="text-secondary mb-0">{{ redactor.get_full_name|default:"Name not specified" }}</p>
+    </div>
+
+    {% if user.is_authenticated %}
+      <div class="btn-group">
+        <a class="btn btn-outline-primary" href="{% url 'newsroom:redactor-update' redactor.pk %}">Edit</a>
+        <a class="btn btn-outline-danger" href="{% url 'newsroom:redactor-delete' redactor.pk %}">Delete</a>
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="card page-card mb-4">
+    <div class="card-body">
+      <dl class="row mb-0">
+        <dt class="col-sm-4">Email</dt>
+        <dd class="col-sm-8">{{ redactor.email|default:"Not specified" }}</dd>
+        <dt class="col-sm-4">Years of experience</dt>
+        <dd class="col-sm-8">{{ redactor.years_of_experience }}</dd>
+      </dl>
+    </div>
+  </div>
+
+  <h2 class="h4 mb-3">Responsible for</h2>
+  <div class="list-group shadow-sm mb-4">
+    {% for newspaper in redactor.newspapers.all %}
+      <a class="list-group-item list-group-item-action" href="{% url 'newsroom:newspaper-detail' newspaper.pk %}">
+        <div class="d-flex justify-content-between gap-3">
+          <strong>{{ newspaper.title }}</strong>
+          <span class="text-secondary">{{ newspaper.published_date }}</span>
+        </div>
+        <small class="text-secondary">{{ newspaper.topic.name }}</small>
+      </a>
+    {% empty %}
+      <div class="list-group-item text-secondary">No newspapers assigned.</div>
+    {% endfor %}
+  </div>
+
+  <a href="{% url 'newsroom:redactor-list' %}">&larr; Back to redactors</a>
+{% endblock %}
